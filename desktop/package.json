@@ -1,0 +1,52 @@
+{
+  "name": "potato-ai-desktop",
+  "version": "1.0.0",
+  "description": "Potato AI native Windows desktop application with local inference",
+  "main": "main.cjs",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.3.0",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "com.techgpt.potatoai",
+    "productName": "Potato AI",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": ["main.cjs", "preload.cjs", "package.json"],
+    "extraResources": [
+      { "from": "dist-backend/PotatoAI-backend", "to": "backend", "filter": ["**/*"] },
+      { "from": "../runtime/llama.cpp", "to": "runtime/llama.cpp", "filter": ["**/*"] },
+      { "from": "../frontend/dist", "to": "frontend/dist", "filter": ["**/*"] },
+      { "from": "../config", "to": "config", "filter": ["**/*"] },
+      { "from": "../brain", "to": "brain", "filter": ["**/*"] },
+      { "from": "../docs", "to": "docs", "filter": ["**/*"] },
+      { "from": "../evals", "to": "evals", "filter": ["**/*"] },
+      { "from": "../LICENSE", "to": "LICENSE" },
+      { "from": "../THIRD_PARTY_NOTICES.md", "to": "THIRD_PARTY_NOTICES.md" }
+    ],
+    "win": {
+      "target": ["nsis", "portable"],
+      "artifactName": "Potato-AI-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Potato AI",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "Potato-AI-Portable-${version}-${arch}.${ext}"
+    }
+  }
+}
